@@ -704,7 +704,9 @@ function renderLinea(){
 let activeView='general';
 let selectedLeaderDist=null;
 function renderLeadersSide(){
-  const dist=D.dists.map((l,v)=>({v,l})).filter(o=>!distQ||o.l.toLowerCase().includes(distQ.toLowerCase()));
+  // Si hay departamento(s) seleccionado(s), el listado de distribuidores muestra solo los de ese departamento.
+  const distEnDepto=S.p.size?new Set(D.rows.filter(r=>S.p.has(r[3])).map(r=>r[2])):null;
+  const dist=D.dists.map((l,v)=>({v,l})).filter(o=>(!distEnDepto||distEnDepto.has(o.v))&&(!distQ||o.l.toLowerCase().includes(distQ.toLowerCase())));
   const dep=D.deptos.map((l,v)=>({v,l})).filter(o=>!deptQ||o.l.toLowerCase().includes(deptQ.toLowerCase()));
   const side=document.getElementById('leadersSide');
   const focusId=document.activeElement?.id;
